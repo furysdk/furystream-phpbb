@@ -1,0 +1,118 @@
+<!-- INCLUDE overall_header.html -->
+
+<!-- IF S_FURYSTREAM_SETTINGS -->
+	<h1>{L_ACP_FURYSTREAM_TITLE} &ndash; {L_ACP_FURYSTREAM_SETTINGS}</h1>
+	<p>{L_ACP_FURYSTREAM_INTRO}</p>
+
+	<!-- IF S_ERROR -->
+		<div class="errorbox"><p>{ERROR_MSG}</p></div>
+	<!-- ENDIF -->
+	<!-- IF S_FURYSTREAM_SAVED -->
+		<div class="successbox"><p>{L_ACP_FURYSTREAM_SAVED}</p></div>
+	<!-- ENDIF -->
+
+	<form id="furystream_settings" method="post" action="{U_ACTION}" autocomplete="off">
+		<fieldset>
+			<legend>{L_ACP_FURYSTREAM_KEY_TITLE}</legend>
+			<p>{L_ACP_FURYSTREAM_KEY_EXPLAIN}</p>
+			<dl>
+				<dt><label>{L_ACP_FURYSTREAM_KEY_CURRENT}{L_COLON}</label></dt>
+				<dd><!-- IF S_FURYSTREAM_HAS_KEY --><code>{FURYSTREAM_KEY_MASKED}</code><!-- ELSE -->{L_ACP_FURYSTREAM_KEY_NONE}<!-- ENDIF --></dd>
+			</dl>
+			<dl>
+				<dt><label for="furystream_api_key">{L_ACP_FURYSTREAM_KEY}{L_COLON}</label></dt>
+				<dd><input type="password" id="furystream_api_key" name="furystream_api_key" size="50" maxlength="220" value="" autocomplete="new-password" /></dd>
+			</dl>
+			<!-- IF S_FURYSTREAM_HAS_KEY -->
+			<dl>
+				<dt><label for="furystream_remove_key">{L_ACP_FURYSTREAM_KEY_REMOVE}{L_COLON}</label></dt>
+				<dd><input type="checkbox" id="furystream_remove_key" name="furystream_remove_key" value="1" /></dd>
+			</dl>
+			<!-- ENDIF -->
+			<p class="submit-buttons">
+				<input class="button1" type="submit" id="submit" name="submit" value="{L_SUBMIT}" />
+			</p>
+			{S_FORM_TOKEN}
+		</fieldset>
+	</form>
+<!-- ENDIF -->
+
+<!-- IF S_FURYSTREAM_VIDEOS -->
+	<h1>{L_ACP_FURYSTREAM_TITLE} &ndash; {L_ACP_FURYSTREAM_VIDEOS}</h1>
+
+	<!-- IF not S_FURYSTREAM_HAS_KEY -->
+		<div class="errorbox"><p>{L_ACP_FURYSTREAM_NEEDS_KEY} <a href="{U_FURYSTREAM_SETTINGS}">{L_ACP_FURYSTREAM_SETTINGS}</a></p></div>
+	<!-- ELSE -->
+		<!-- IF S_ERROR -->
+			<div class="errorbox"><p>{ERROR_MSG}</p></div>
+		<!-- ENDIF -->
+
+		<form method="post" action="{U_ACTION}">
+			<fieldset>
+				<label for="furystream_q">{L_ACP_FURYSTREAM_SEARCH}{L_COLON}</label>
+				<input type="search" id="furystream_q" name="q" value="{FURYSTREAM_QUERY}" maxlength="100" />
+				<input class="button2" type="submit" value="{L_SEARCH}" />
+			</fieldset>
+		</form>
+
+		<table class="table1">
+			<thead>
+				<tr>
+					<th>{L_ACP_FURYSTREAM_COL_TITLE}</th>
+					<th>{L_ACP_FURYSTREAM_COL_ID}</th>
+					<th>{L_ACP_FURYSTREAM_COL_STATUS}</th>
+					<th>{L_ACP_FURYSTREAM_COL_VIEWS}</th>
+					<th>{L_ACP_FURYSTREAM_COL_DURATION}</th>
+					<th>{L_ACP_FURYSTREAM_COL_BBCODE}</th>
+				</tr>
+			</thead>
+			<tbody>
+			<!-- BEGIN videos -->
+				<tr>
+					<td>{videos.TITLE}</td>
+					<td><code>{videos.FILE_ID}</code></td>
+					<td>{videos.STATUS}</td>
+					<td>{videos.VIEWS}</td>
+					<td>{videos.DURATION}</td>
+					<td>
+						<input type="text" readonly="readonly" size="26" value="{videos.BBCODE}" />
+						<button type="button" class="button2 fs-copy" data-copied="{L_FURYSTREAM_COPIED}" data-text="{videos.BBCODE}">{L_FURYSTREAM_COPY}</button>
+					</td>
+				</tr>
+			<!-- BEGINELSE -->
+				<tr><td colspan="6">{L_ACP_FURYSTREAM_NO_VIDEOS}</td></tr>
+			<!-- END videos -->
+			</tbody>
+		</table>
+
+		<!-- IF U_FURYSTREAM_NEXT -->
+			<p><a class="button2" href="{U_FURYSTREAM_NEXT}">{L_ACP_FURYSTREAM_NEXT} &raquo;</a></p>
+		<!-- ENDIF -->
+
+		<script>
+		(function () {
+			var buttons = document.querySelectorAll('.fs-copy');
+			Array.prototype.forEach.call(buttons, function (btn) {
+				btn.addEventListener('click', function () {
+					var text = btn.getAttribute('data-text');
+					var done = function () {
+						var old = btn.textContent;
+						btn.textContent = btn.getAttribute('data-copied');
+						setTimeout(function () { btn.textContent = old; }, 1500);
+					};
+					if (navigator.clipboard && navigator.clipboard.writeText) {
+						navigator.clipboard.writeText(text).then(done);
+					} else {
+						var input = btn.previousElementSibling;
+						input.select();
+						document.execCommand('copy');
+						done();
+					}
+				});
+			});
+		})();
+		</script>
+	<!-- ENDIF -->
+<!-- ENDIF -->
+
+<!-- INCLUDE overall_footer.html -->

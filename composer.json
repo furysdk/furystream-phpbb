@@ -1,0 +1,25 @@
+{
+	"name": "furystream/video",
+	"type": "phpbb-extension",
+	"description": "Embed FuryStream videos in phpBB posts with [fs]FILEID[/fs] and browse your videos in the ACP.",
+	"homepage": "https://github.com/furysdk/furystream-phpbb",
+	"version": "1.0.0",
+	"license": "MIT",
+	"authors": [
+		{
+			"name": "Anežka Křenková",
+			"email": "support@furystream.com",
+			"role": "Developer"
+		}
+	],
+	"require": {
+		"php": ">=7.1.3",
+		"phpbb/phpbb": "~3.3"
+	},
+	"extra": {
+		"display-name": "FuryStream Video",
+		"soft-require": {
+			"phpbb/phpbb": "~3.3"
+		}
+	}
+}

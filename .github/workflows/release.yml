@@ -1,0 +1,31 @@
+name: Release
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.1'
+      - name: Check tag matches composer.json
+        run: |
+          version=$(php -r 'echo json_decode(file_get_contents("composer.json"))->version;')
+          [ "v$version" = "${GITHUB_REF_NAME}" ] || { echo "Tag ${GITHUB_REF_NAME} does not match composer.json $version"; exit 1; }
+      - name: Lint and test
+        run: |
+          find . -name '*.php' -not -path './.git/*' -print0 | xargs -0 -n1 php -l
+          php tests/run.php
+      - name: Build zip
+        run: |
+          mkdir -p build/furystream/video
+          rsync -a --exclude='.git' --exclude='.github' --exclude='build' --exclude='tests' --exclude='.gitignore' ./ build/furystream/video/
+          cd build
+          zip -r "../furystream-video-${GITHUB_REF_NAME#v}.zip" furystream
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: furystream-video-*.zip

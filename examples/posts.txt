@@ -1,0 +1,4 @@
+Paste either line into a post (replace the id with your own file id):
+
+[fs]abcDEF123456[/fs]
+[fury]abcDEF123456[/fury]
