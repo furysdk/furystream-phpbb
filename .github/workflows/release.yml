@@ -1,7 +1,10 @@
 name: Release
+# Runs on every push to main (and by hand). Creates or updates the GitHub Release v<version>, where <version> comes
+# from the plugin's own manifest. Change the version in the manifest to publish a new release.
 on:
   push:
-    tags: ['v*']
+    branches: [main]
+  workflow_dispatch:
 permissions:
   contents: write
 jobs:
@@ -12,20 +15,25 @@ jobs:
       - uses: shivammathur/setup-php@v2
         with:
           php-version: '8.1'
-      - name: Check tag matches composer.json
-        run: |
-          version=$(php -r 'echo json_decode(file_get_contents("composer.json"))->version;')
-          [ "v$version" = "${GITHUB_REF_NAME}" ] || { echo "Tag ${GITHUB_REF_NAME} does not match composer.json $version"; exit 1; }
       - name: Lint and test
         run: |
           find . -name '*.php' -not -path './.git/*' -print0 | xargs -0 -n1 php -l
           php tests/run.php
+      - name: Read version
+        id: ver
+        run: echo "version=$(php -r 'echo json_decode(file_get_contents("composer.json"))->version;')" >> "$GITHUB_OUTPUT"
       - name: Build zip
         run: |
           mkdir -p build/furystream/video
           rsync -a --exclude='.git' --exclude='.github' --exclude='build' --exclude='tests' --exclude='.gitignore' ./ build/furystream/video/
           cd build
-          zip -r "../furystream-video-${GITHUB_REF_NAME#v}.zip" furystream
-      - uses: softprops/action-gh-release@v2
+          zip -r "../furystream-phpbb-${{ steps.ver.outputs.version }}.zip" furystream
+      - name: Create or update release
+        uses: softprops/action-gh-release@v2
         with:
-          files: furystream-video-*.zip
+          tag_name: v${{ steps.ver.outputs.version }}
+          name: FuryStream for phpBB ${{ steps.ver.outputs.version }}
+          target_commitish: ${{ github.sha }}
+          overwrite_files: true
+          files: |
+            furystream-phpbb-*.zip
