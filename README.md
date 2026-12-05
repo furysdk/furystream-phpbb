@@ -4,7 +4,7 @@ Let your members drop FuryStream videos into forum posts with one short tag. Mad
 
 ## Install
 
-1. Download `furystream-video-1.0.0.zip` from the [latest release](https://github.com/furysdk/furystream-phpbb/releases) and unzip it. You get a `furystream/video/` folder.
+1. Download `furystream-video-1.0.1.zip` from the [latest release](https://github.com/furysdk/furystream-phpbb/releases) and unzip it. You get a `furystream/video/` folder.
 2. Upload that folder to your forum, so the files end up in `ext/furystream/video/` (for example `ext/furystream/video/composer.json`).
 3. In the admin area open **Customise → Manage extensions**, find **FuryStream Video** and click **Enable**.
 

@@ -23,7 +23,7 @@ class install_acp_module extends \phpbb\db\migration\migration
 	public function update_data()
 	{
 		return array(
-			array('config.add', array('furystream_video_version', '1.0.0')),
+			array('config.add', array('furystream_video_version', '1.0.1')),
 			array('config.add', array('furystream_list_size', 25)),
 			array('config_text.add', array('furystream_api_key', '')),
 

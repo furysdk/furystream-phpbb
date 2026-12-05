@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.0.0
+## 1.0.1
 
 - BBCodes `[fs]FILEID[/fs]` and `[fury]FILEID[/fury]` render the official FuryStream iframe. Only letters, digits, `-` and `_` are accepted as the id.
 - Both BBCodes show on the posting editor and are removed when the extension data is deleted.
